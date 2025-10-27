@@ -1,0 +1,268 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+body,
+.App {
+  background-color: #cbf9da;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  margin: 20px auto 0 auto;
+  font-family: "Segoe UI", "Arial", sans-serif;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 16px;
+}
+header img {
+  border-radius: 8px;
+  box-shadow: 0 0 7px #54b7a8;
+}
+
+h1,
+h2 {
+  font-size: 34px;
+  color: #122d42;
+  font-weight: 700;
+}
+
+#body,
+.tab-body {
+  background-color: #3dd2cc;
+  width: 80%;
+  max-width: 1000px;
+  padding: 16px;
+  border-radius: 20px;
+  box-shadow: 0px 8px 16px 0px #3e6b89;
+}
+
+#map {
+  border: dotted #64a0c8;
+  border-radius: 10px;
+  height: 400px;
+  margin-bottom: 20px;
+}
+
+ul,
+#boatsList {
+  list-style-type: none;
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  margin-top: 12px;
+  padding: 0;
+}
+
+li {
+  border: dotted #64a0c8;
+  background-color: #3e6b89;
+  color: white;
+  border-radius: 5px;
+  padding: 7px 16px;
+  min-width: 60px;
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s;
+  scroll-snap-align: start;
+  font-size: 18px;
+}
+
+li:hover,
+li:focus {
+  background-color: #68cdc4;
+  color: #122d42;
+}
+
+a,
+button {
+  text-decoration: none;
+  background-color: #3dd2cc;
+  padding: 10px 20px;
+  border-radius: 10px;
+  color: black;
+  border: none;
+  font-size: 1rem;
+  margin: 5px;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+
+a:hover,
+button:hover,
+.tabs button:hover {
+  background-color: #3fe2dc;
+  color: #122d42;
+  box-shadow: 0 0 7px #54b7a8;
+}
+
+.tabs {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 18px;
+  width: 90%;
+  max-width: 900px;
+  justify-content: center;
+}
+
+.tabs button {
+  background: #3dd2cc;
+  color: #122d42;
+  border: none;
+  border-radius: 10px 10px 0 0;
+  padding: 12px 30px;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.16s, color 0.16s;
+}
+.tabs button.active {
+  background: #3e6b89;
+  color: #fff;
+  border-bottom: 4px solid #cbf9da;
+}
+.tabs button:focus {
+  outline: none;
+}
+
+.tab-body {
+  min-height: 420px;
+  margin-bottom: 24px;
+}
+
+/* Форми з світлим фоном */
+label,
+select,
+input,
+textarea {
+  width: 100%;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+  font-size: 16px;
+  color: #122d42;
+  background-color: #f5f9f8; /* Світлий фон */
+  border: 1.5px solid #64a0c8;
+  border-radius: 6px;
+  padding: 8px 10px;
+  transition: border-color 0.3s;
+  font-family: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #3e6b89;
+  outline: none;
+  background-color: #eaf4f3;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 64px;
+}
+
+footer {
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+}
+
+body *,
+.App * {
+  color: #122d42;
+}
+
+/* Повідомлення (MessageList) */
+.tab-body ul:not(#boatsList) {
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 0;
+}
+
+.tab-body li {
+  background: #c7f1e5;
+  color: #122d42;
+  min-width: initial;
+  box-shadow: 0 1px 3px #7da9b7;
+  padding: 12px 18px;
+}
+
+.tab-body li strong {
+  color: #3e6b89;
+  font-size: 17px;
+}
+.tab-body small {
+  color: #888;
+  font-size: 13px;
+  margin-top: 2px;
+  display: inline-block;
+}
+
+/* Media queries */
+@media (max-width: 1024px) {
+  #map {
+    height: 300px;
+  }
+}
+@media (max-width: 768px) {
+  h1,
+  h2 {
+    font-size: 28px;
+  }
+  .tabs button {
+    font-size: 16px;
+    padding: 8px 16px;
+  }
+  .modal-content {
+    width: 95vw;
+    max-width: 340px;
+  }
+  #body,
+  .tab-body {
+    width: 97%;
+    padding: 7px;
+  }
+}
+@media (max-width: 600px) {
+  h1,
+  h2 {
+    font-size: 22px;
+  }
+  #map {
+    height: 200px;
+  }
+  header img {
+    width: 24px;
+    height: 24px;
+  }
+}
+@media (max-width: 480px) {
+  h1,
+  h2 {
+    font-size: 18px;
+  }
+  header {
+    gap: 10px;
+  }
+  .tabs button {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+  .modal-content {
+    width: 98vw;
+    max-width: 95vw;
+  }
+}
+@media (max-width: 370px) {
+  h1,
+  h2 {
+    font-size: 14px;
+  }
+}
